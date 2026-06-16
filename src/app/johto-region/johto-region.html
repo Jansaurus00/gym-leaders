@@ -1,0 +1,24 @@
+<h1>Johto Region Gym Leaders</h1>
+
+<div class="motto-box">
+    <h3>Gym Leader Motto</h3>
+    <p>{{ selectedMotto }}</p>
+</div>
+
+<div class="grid">
+    @for (leader of gymLeaders(); track leader.name) {
+        <app-leader-info
+        [leader]="leader"
+        (showMotto)="onReceiveMotto($event)">
+        </app-leader-info>
+    }
+</div>
+
+<h2>Featured Johto Pokemon</h2>
+
+    <div class="grid">
+        @for (pokemon of pokemonService.johtoPokemon(); track pokemon.name){
+            <app-pokemon-card [pokemon]="pokemon"></app-pokemon-card>
+        }
+    </div>
+
